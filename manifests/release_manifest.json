@@ -1,9 +1,9 @@
 {
-  "schema": "dies-irae-kaziklu-kr.savepath-release-manifest.v8",
-  "version": "1.0.2",
-  "status": "approved-for-release",
-  "packageName": "Dies_irae_Kaziklu_Bey_KR_1.0.2",
-  "createdUtc": "2026-08-12T10:43:45.823Z",
+  "schema": "dies-irae-kaziklu-kr.savepath-release-manifest.v9",
+  "version": "1.0.3",
+  "status": "local-package-verified",
+  "packageName": "Dies_irae_Kaziklu_Bey_KR_1.0.3",
+  "createdUtc": "2026-12-08T05:28:56Z",
   "installMode": "add-data3-and-replace-malie-ini-with-external-exact-backup",
   "allowedGamePayloads": [
     "files/data3.dat",
@@ -128,21 +128,15 @@
     "forceRestoreMayDiscardOnlyManagedMalieIniAndData3": true
   },
   "staticQa": {
-    "windowsPowerShell51Synthetic": "fresh 10/10 PASS",
-    "productionWrongBaselineWrapper": "PASS",
-    "payloadBindings": "2/2 PASS",
-    "baselineContractCrosscheck": "12/12 PASS",
-    "forbiddenBinaryPayloadCount": 0,
-    "zipExactExtraction": "PASS",
-    "gameLaunches": 0,
-    "registryWrites": 0,
-    "audioOperations": 0,
-    "syntheticReportPath": "manifests/synthetic_test_report.json",
-    "syntheticReportSchema": "dies-irae-kaziklu-kr.synthetic-savepath-package-tests.v8",
-    "syntheticReportCreatedUtc": "2026-08-12T10:19:49.4854111Z",
-    "syntheticReportSha256": "9DEAD689B23C89FDA0052E0261BFE8F7B972CED3A5EE08CB34B374A22AFC9E73",
-    "runtimeUserReview": "PASS — user approved all sliders",
-    "gitRelease": "APPROVED FOR PUBLICATION"
+    "windowsPowerShell51Synthetic": {
+      "passed": 11,
+      "failed": 0,
+      "report": "manifests/synthetic_test_report.json"
+    },
+    "steamLifecycle": "manifests/steam_compat_validation.json",
+    "allowedGamePayloadsVerified": 2,
+    "gameLaunchesForInstallerUpdate": 0,
+    "previousRuntimeEvidence": "manifests/runtime_user_approval.json"
   },
   "licensing": {
     "font": "Noto Sans KR derivative embedded in files/data3.dat",
@@ -158,6 +152,68 @@
     "approvedUtc": "2026-08-12T10:43:45.823Z",
     "statement": "모든 막대 정상",
     "evidencePath": "manifests/runtime_user_approval.json",
-    "evidenceSha256": "7ABF379A9785092B0DC9351821D45891DA65B5474030BC7E52C91AD33BBE5833"
+    "evidenceSha256": "7ABF379A9785092B0DC9351821D45891DA65B5474030BC7E52C91AD33BBE5833",
+    "appliesTo": "Unchanged 1.0.2 localization payload and game executable"
+  },
+  "steamBaseline": {
+    "contractId": "kaziklu-steam-1011990-build-3591793",
+    "appid": 1011990,
+    "buildid": 3591793,
+    "depot": 1011991,
+    "manifest": "6950303369722063182",
+    "exactTopLevelFileSet": true,
+    "fileCount": 10,
+    "files": [
+      {
+        "path": "as.ini",
+        "size": 420,
+        "sha256": "B83563B88A41A07A31B10F8C6D6441DC393FFB1BE2C4054D969E2484C44F5CA9"
+      },
+      {
+        "path": "data.dat",
+        "size": 1718971392,
+        "sha256": "BCF75746F4C2F550B070DE77B08E185AE79DFAD0A370F2611C6AF448257D31CB"
+      },
+      {
+        "path": "GameuxInstallHelper.dll",
+        "size": 106496,
+        "sha256": "A627788E649BCF0EC9122AB91DA1079399D267A0DB3132AB3B8FA56B0CD75A04"
+      },
+      {
+        "path": "gdiplus.dll",
+        "size": 1645320,
+        "sha256": "F1DA32183B3DA19F75FA4EF0974A64895266B16D119BBB1DA9FE63867DBA0645"
+      },
+      {
+        "path": "light_bana.bmp",
+        "size": 24056,
+        "sha256": "70509CBE95E4DCBAC69316B4B7FB34159E5347EB83739B096BE0C47832444C46"
+      },
+      {
+        "path": "malie.exe",
+        "size": 4123648,
+        "sha256": "7DCF8ECA7288E787A93A405C2818B19BD3B367830B72D3188B09042E2304D963"
+      },
+      {
+        "path": "malie.ini",
+        "size": 2882,
+        "sha256": "ADE7C6BCBD11B741F7FEA34EAFFB48E7E4375AFF73F2D2354907206B3F129712"
+      },
+      {
+        "path": "maliesetup.dll",
+        "size": 98304,
+        "sha256": "1C8034F3E140B0F8B0E6CCB6B4D3F043BFF54F9D39DA70ABA1E1EAD3AB6C0F1E"
+      },
+      {
+        "path": "steam_api.dll",
+        "size": 227616,
+        "sha256": "D99D425793F588FBC15F91C7765977CDD642B477BE01DAC41C0388AB6A5D492D"
+      },
+      {
+        "path": "unicows.dll",
+        "size": 258352,
+        "sha256": "F06F36FA03A5DB4980C9D1120ADA1D9E558515BE73EFF5B7CD34C48C0D9AFD35"
+      }
+    ]
   }
 }

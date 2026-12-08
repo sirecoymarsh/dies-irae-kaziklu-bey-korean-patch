@@ -1,12 +1,11 @@
-# QA STATUS — 1.0.2
+# 설치 및 게임 데이터 검증
 
-- data3 A/B deterministic build: PASS
-- data3 independent disk reopen: PASS
-- overlay file count: 1,417
-- slider-track source-pixel restoration: 18/18 assets PASS
-- non-slider pixels exact to approved v7: PASS
-- save-path `malie.ini`: PASS
-- Windows PowerShell 5.1 synthetic install/verify/uninstall suite: 10/10 PASS
-- runtime launch: PASS (sound ON, exact v8 data3)
-- runtime user review: PASS — `모든 막대 정상`
-- release approval: APPROVED
+## 1.0.3 설치기
+
+- Steam 빌드 `3591793`의 실제 파일로 설치·검증·제거를 시험했고 열 개의 원본 파일을 모두 복원했습니다.
+- 기존 영문판의 1.0.2 설치 기록을 1.0.3으로 검증·제거하고 열두 개 원본 파일을 모두 복원했습니다.
+- 새 설치기 시험은 Windows PowerShell 5.1에서 진행했습니다. [Steam 호환 검증 기록](manifests/steam_compat_validation.json)
+
+## 게임 화면
+
+시나리오, 글꼴, UI, 저장 경로 설정은 이전에 플레이 검증한 1.0.2 파일과 바이트 단위로 같습니다. 이 버전에는 해당 게임 화면 검증 결과를 재사용했습니다. [기존 게임 화면 확인 기록](manifests/runtime_user_approval.json)

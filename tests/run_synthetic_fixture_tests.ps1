@@ -36,13 +36,14 @@ function Append-Ascii([string]$Path, [string]$Text='tamper') {
     [IO.File]::AppendAllText($Path, $Text, $encoding)
 }
 
-function New-SyntheticCase([string]$Name) {
+function New-SyntheticCase([string]$Name, [switch]$Steam) {
     $root = Join-Path $OutputRoot $Name
     $game = Join-Path $root 'game'
     $package = Join-Path $root 'package'
     $state = Join-Path $root 'state'
     New-Item -ItemType Directory -Force -Path $game,$package | Out-Null
     $names = @('as.ini','data.dat','ds.ini','GameuxInstallHelper.dll','gdiplus.dll','light_bana.bmp','malie.exe','malie.ini','maliesetup.dll','README.txt','steam_api.dll','unicows.dll')
+    if ($Steam) { $names = @($names | Where-Object { $_ -notin @('ds.ini','README.txt') }) }
     foreach ($fileName in $names) {
         if ($fileName -eq 'malie.ini') {
             $originalIni = New-Object 'System.Collections.Generic.List[byte]'
@@ -136,6 +137,18 @@ try {
     $paths = Get-KazikluStatePaths $case.Game $case.State
     Assert-True (-not (Test-Path -LiteralPath $paths.ActiveManifest)) 'restore 뒤 active manifest가 남았습니다.'
     Add-Result 'install/verify/uninstall exact lifecycle' 'PASS' 'patched INI + data3 installed; backup-bound original INI and exact 12-file baseline restored'
+
+    $case = New-SyntheticCase 'steam_shape' -Steam
+    $extra = Join-Path $case.Game 'ds.ini'
+    [IO.File]::WriteAllText($extra, 'mixed editions')
+    Expect-Throw { [void](Invoke-InstallCase $case) } '원본 파일 목록'
+    Remove-Item -LiteralPath $extra
+    [void](Invoke-InstallCase $case)
+    [void](Invoke-VerifyCase $case)
+    Assert-True (@(Get-ChildItem -LiteralPath $case.Game -File).Count -eq 11) 'Steam 설치 후 11개 파일을 기대합니다.'
+    [void](Invoke-RestoreCase $case)
+    Assert-KazikluPristineBaseline $case.Game $case.Contract
+    Add-Result 'Steam ten-file lifecycle and mixed edition refusal' 'PASS' 'exact 10 -> 11 -> 10 and extra legacy file refused'
 
     $case = New-SyntheticCase '02_double_install'
     [void](Invoke-InstallCase $case)

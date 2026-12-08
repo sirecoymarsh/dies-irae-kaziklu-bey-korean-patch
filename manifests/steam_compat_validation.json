@@ -1,0 +1,36 @@
+{
+  "steamAppId": 1011990,
+  "steamBuildId": 3591793,
+  "steamDepotManifest": "6950303369722063182",
+  "testedAtUtc": "2026-12-08T05:25:26.3478560Z",
+  "windowsPowerShell": "5.1.26100.9818",
+  "steamContractId": "kaziklu-steam-1011990-build-3591793",
+  "steamFileCounts": [
+    10,
+    11,
+    10
+  ],
+  "stockFilesVerified": 10,
+  "unchangedAfterInstall": 9,
+  "restoredExact": 10,
+  "overlaySha256": "8AE1A0A900BD8BE87B59BA32B1FDF1137C77576B112FA8B3E2B4A18026A4A69E",
+  "patchedConfigSha256": "6F46E60A92B92FA36DBAE7962D0848C6A8EDA5132818AD1481CE03A1D054AD70",
+  "originalSteamApiSha256": "D99D425793F588FBC15F91C7765977CDD642B477BE01DAC41C0388AB6A5D492D",
+  "installedSteamApiSha256": "D99D425793F588FBC15F91C7765977CDD642B477BE01DAC41C0388AB6A5D492D",
+  "originalEngineSha256": "7DCF8ECA7288E787A93A405C2818B19BD3B367830B72D3188B09042E2304D963",
+  "originalArchiveSha256": "BCF75746F4C2F550B070DE77B08E185AE79DFAD0A370F2611C6AF448257D31CB",
+  "oldInstallerRefusal": true,
+  "doubleInstallRefusal": true,
+  "concurrentOperationRefusal": true,
+  "legacy102InstalledStateVerified": true,
+  "legacy102RestoredExact": 12,
+  "launchedGame": false,
+  "steamAccountUsed": false,
+  "recovery": {
+    "partialWriteRolledBack": true,
+    "retrySucceeded": true,
+    "missingOverlayDetected": true,
+    "forceRestorePassed": true
+  },
+  "referenceDepot": "https://steamdb.info/depot/1011991/apps/"
+}

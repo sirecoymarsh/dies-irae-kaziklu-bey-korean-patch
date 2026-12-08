@@ -15,24 +15,46 @@ function New-KazikluFileBinding {
 }
 
 function Get-KazikluProductionContract {
+    param([string]$GameDir)
+
+    $steamApi = New-KazikluFileBinding 'steam_api.dll' 227616 'D99D425793F588FBC15F91C7765977CDD642B477BE01DAC41C0388AB6A5D492D'
+    $legacyApi = New-KazikluFileBinding 'steam_api.dll' 1240064 '701E7DF41A6B16A9179716DC0A24956A8D80D0085BBF980829122AE576F8F6CF'
+    $isSteam = $false
+    if ($GameDir) {
+        $apiPath = Get-KazikluSafeChildPath $GameDir 'steam_api.dll'
+        $apiHash = Get-KazikluSha256 $apiPath
+        $isSteam = $apiHash -eq $steamApi.Sha256
+        if (-not $isSteam -and $apiHash -ne $legacyApi.Sha256) {
+            throw 'steam_api.dll이 지원하는 두 영문판의 파일과 다릅니다.'
+        }
+    }
+
     $files = @(
         (New-KazikluFileBinding 'as.ini' 420 'B83563B88A41A07A31B10F8C6D6441DC393FFB1BE2C4054D969E2484C44F5CA9')
         (New-KazikluFileBinding 'data.dat' 1718971392 'BCF75746F4C2F550B070DE77B08E185AE79DFAD0A370F2611C6AF448257D31CB')
-        (New-KazikluFileBinding 'ds.ini' 2749 '6EC9AA069244844EF18C1A77CD35D781CFE56653498F9D6374B3C9DD10F38C17')
         (New-KazikluFileBinding 'GameuxInstallHelper.dll' 106496 'A627788E649BCF0EC9122AB91DA1079399D267A0DB3132AB3B8FA56B0CD75A04')
         (New-KazikluFileBinding 'gdiplus.dll' 1645320 'F1DA32183B3DA19F75FA4EF0974A64895266B16D119BBB1DA9FE63867DBA0645')
         (New-KazikluFileBinding 'light_bana.bmp' 24056 '70509CBE95E4DCBAC69316B4B7FB34159E5347EB83739B096BE0C47832444C46')
         (New-KazikluFileBinding 'malie.exe' 4123648 '7DCF8ECA7288E787A93A405C2818B19BD3B367830B72D3188B09042E2304D963')
         (New-KazikluFileBinding 'malie.ini' 2882 'ADE7C6BCBD11B741F7FEA34EAFFB48E7E4375AFF73F2D2354907206B3F129712')
         (New-KazikluFileBinding 'maliesetup.dll' 98304 '1C8034F3E140B0F8B0E6CCB6B4D3F043BFF54F9D39DA70ABA1E1EAD3AB6C0F1E')
-        (New-KazikluFileBinding 'README.txt' 338 '7C28C990A190A0FD7CE7B47BE461E73078E5FC5A8E7EFEAAE9A64CC564FB6E0A')
-        (New-KazikluFileBinding 'steam_api.dll' 1240064 '701E7DF41A6B16A9179716DC0A24956A8D80D0085BBF980829122AE576F8F6CF')
         (New-KazikluFileBinding 'unicows.dll' 258352 'F06F36FA03A5DB4980C9D1120ADA1D9E558515BE73EFF5B7CD34C48C0D9AFD35')
     )
+    if ($isSteam) {
+        $contractId = 'kaziklu-steam-1011990-build-3591793'
+        $files += $steamApi
+    } else {
+        $contractId = 'kaziklu-en-original-12files-data3-malieini-v8'
+        $files += @(
+            $legacyApi
+            (New-KazikluFileBinding 'ds.ini' 2749 '6EC9AA069244844EF18C1A77CD35D781CFE56653498F9D6374B3C9DD10F38C17')
+            (New-KazikluFileBinding 'README.txt' 338 '7C28C990A190A0FD7CE7B47BE461E73078E5FC5A8E7EFEAAE9A64CC564FB6E0A')
+        )
+    }
     [pscustomobject]@{
         Schema = 'dies-irae-kaziklu-kr.savepath-contract.v3'
-        ContractId = 'kaziklu-en-original-12files-data3-malieini-v8'
-        ReleaseVersion = '1.0.2'
+        ContractId = $contractId
+        ReleaseVersion = '1.0.3'
         OverlayName = 'data3.dat'
         ManagedIniName = 'malie.ini'
         Data3Size = 23725056
@@ -40,6 +62,18 @@ function Get-KazikluProductionContract {
         PatchedIniSize = 2880
         PatchedIniSha256 = '6F46E60A92B92FA36DBAE7962D0848C6A8EDA5132818AD1481CE03A1D054AD70'
         BaselineFiles = $files
+    }
+}
+
+function Get-KazikluPackageParameters {
+    param([string]$GameDir, [string]$Data3Sha256, [string]$PatchedIniSha256)
+    $contract = Get-KazikluProductionContract -GameDir $GameDir
+    if (-not $Data3Sha256) { $Data3Sha256 = $contract.Data3Sha256 }
+    if (-not $PatchedIniSha256) { $PatchedIniSha256 = $contract.PatchedIniSha256 }
+    @{
+        Contract = $contract
+        Data3Sha256 = $Data3Sha256
+        PatchedIniSha256 = $PatchedIniSha256
     }
 }
 
@@ -141,6 +175,22 @@ function Get-KazikluPathId {
     (-join ($digest | ForEach-Object { $_.ToString('x2') })).Substring(0, 24)
 }
 
+function Invoke-KazikluWithGameLock {
+    param([string]$GameDir, [scriptblock]$Action)
+    $pathId = Get-KazikluPathId (Get-KazikluCanonicalDirectory $GameDir)
+    $lock = [Threading.Mutex]::new($false, ('Global\DiesIraeKazikluBeyKR-' + $pathId))
+    $acquired = $false
+    try {
+        try { $acquired = $lock.WaitOne(0) }
+        catch [Threading.AbandonedMutexException] { $acquired = $true }
+        if (-not $acquired) { throw '이 게임 폴더에서 다른 패치 작업이 진행 중입니다.' }
+        & $Action
+    } finally {
+        if ($acquired) { $lock.ReleaseMutex() }
+        $lock.Dispose()
+    }
+}
+
 function Get-KazikluDefaultStateRoot {
     $localAppData = [Environment]::GetFolderPath('LocalApplicationData')
     if ([string]::IsNullOrWhiteSpace($localAppData)) {
@@ -192,7 +242,7 @@ function Get-KazikluBindingByName {
 function Assert-KazikluBaselineContract {
     param([Parameter(Mandatory=$true)][object]$Contract)
     $files = @($Contract.BaselineFiles)
-    if ($files.Count -ne 12) { throw 'baseline 계약은 정확히 12개 파일이어야 합니다.' }
+    if ($files.Count -notin @(10, 12)) { throw '지원하는 영문판의 원본 파일 수는 10개 또는 12개입니다.' }
     $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
     foreach ($binding in $files) {
         $name = [string]$binding.Name
@@ -218,8 +268,8 @@ function Assert-KazikluPristineBaseline {
     $expectedNames = @($Contract.BaselineFiles | ForEach-Object { [string]$_.Name })
     $actualNames = @($actualFiles | ForEach-Object { [string]$_.Name })
     $difference = @(Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames -CaseSensitive:$false)
-    if ($actualFiles.Count -ne 12 -or $difference.Count -ne 0) {
-        throw "게임 폴더가 정확한 원본 12파일 baseline이 아닙니다. 예상=12 실제=$($actualFiles.Count) 차이=$($difference.Count)"
+    if ($difference.Count -ne 0) {
+        throw "원본 파일 목록이 다릅니다. 예상=$($expectedNames.Count) 실제=$($actualFiles.Count) 차이=$($difference.InputObject -join ', ')"
     }
     foreach ($binding in $Contract.BaselineFiles) {
         $path = Get-KazikluSafeChildPath $GameDir ([string]$binding.Name)
@@ -379,7 +429,9 @@ function Assert-KazikluInstalledTree {
     $expectedNames = @($Contract.BaselineFiles | ForEach-Object { [string]$_.Name }) + @([string]$Contract.OverlayName)
     $actualNames = @($actualFiles | ForEach-Object { [string]$_.Name })
     $difference = @(Compare-Object -ReferenceObject $expectedNames -DifferenceObject $actualNames -CaseSensitive:$false)
-    if ($actualFiles.Count -ne 13 -or $difference.Count -ne 0) { throw '설치 후 파일 집합이 정확한 13파일 상태가 아닙니다.' }
+    if ($difference.Count -ne 0) {
+        throw "패치 설치 후 파일 목록이 다릅니다. 예상=$($expectedNames.Count) 실제=$($actualFiles.Count) 차이=$($difference.InputObject -join ', ')"
+    }
     foreach ($binding in $Contract.BaselineFiles) {
         $name = [string]$binding.Name
         $path = Get-KazikluSafeChildPath $GameDir $name
@@ -486,7 +538,7 @@ function Invoke-KazikluInstall {
         return [pscustomobject]@{ Status='installed'; GameDir=$GameDir; BackupDir=$backupDir; ActiveManifest=$paths.ActiveManifest }
     } catch {
         $installError = $_
-        foreach ($temporary in @($liveIni + '.kaziklu-kr.incoming', $liveData3 + '.kaziklu-kr.incoming')) {
+        foreach ($temporary in @(($liveIni + '.kaziklu-kr.incoming'), ($liveData3 + '.kaziklu-kr.incoming'))) {
             if (Test-Path -LiteralPath $temporary -PathType Leaf) { Remove-Item -LiteralPath $temporary -Force }
         }
         Copy-Item -LiteralPath $backupIni -Destination $liveIni -Force
@@ -495,7 +547,8 @@ function Invoke-KazikluInstall {
         if (Test-Path -LiteralPath $paths.ActiveManifest -PathType Leaf) { Remove-Item -LiteralPath $paths.ActiveManifest -Force }
         $journal.status = 'rolled_back'
         $journal.error = [string]$installError.Exception.Message
-        Write-KazikluJsonAtomic $paths.Journal $journal
+        Write-KazikluJsonAtomic (Join-Path $backupDir 'install_rollback.json') $journal
+        Remove-Item -LiteralPath $paths.Journal -Force
         throw $installError
     }
 }

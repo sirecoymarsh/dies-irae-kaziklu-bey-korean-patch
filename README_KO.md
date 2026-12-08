@@ -1,6 +1,6 @@
-# Dies irae ~Interview with Kaziklu Bey~ 한국어 패치 1.0.2
+# Dies irae ~Interview with Kaziklu Bey~ 한국어 패치 1.0.3
 
-영문판을 기준으로 시나리오, 시스템 CSV, 글꼴 및 이미지 기반 UI를 한국어화한 패치입니다. 원본 `malie.exe`와 `data.dat`은 교체하지 않습니다.
+Steam 영문판(AppID `1011990`, 빌드 `3591793`)과 1.0.2에서 지원한 영문판에 설치할 수 있습니다. 설치기가 판본을 자동으로 확인합니다.
 
 ## 주요 반영 사항
 
@@ -14,16 +14,29 @@
 
 ## 설치
 
-게임과 설정 도구를 종료한 뒤 실행하십시오.
+1. 게임을 종료하고 ZIP을 게임 폴더 밖에 풉니다.
+2. Steam에서 게임의 **관리 → 로컬 파일 탐색**을 선택해 설치 경로를 확인합니다. 기존 영문판은 `malie.exe`가 있는 폴더를 사용합니다.
+3. `install_ko.ps1`이 있는 폴더에서 PowerShell을 열고 다음 명령을 실행합니다. 예시 경로를 자신의 게임 폴더로 바꾸세요.
 
 ```powershell
-$d3 = '8AE1A0A900BD8BE87B59BA32B1FDF1137C77576B112FA8B3E2B4A18026A4A69E'
-$ini = '6F46E60A92B92FA36DBAE7962D0848C6A8EDA5132818AD1481CE03A1D054AD70'
-.\install_ko.ps1 -GameDir 'D:\Games\Kaziklu' -Data3Sha256 $d3 -PatchedIniSha256 $ini
-.\verify_ko.ps1 -GameDir 'D:\Games\Kaziklu' -Data3Sha256 $d3 -PatchedIniSha256 $ini
+$game = 'D:\SteamLibrary\steamapps\common\Dies irae ~Interview with Kaziklu Bey~'
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install_ko.ps1 -GameDir $game
 ```
 
-제거는 `uninstall_ko.ps1`, 손상된 관리 상태의 강제 복원은 `force_restore_ko.ps1`을 사용합니다.
+설치기는 `data3.dat`를 추가하고, 원래 `malie.ini`를 백업한 뒤 저장 경로를 수정한 설정 파일을 설치합니다. Steam의 실행 파일과 DLL은 원본을 사용합니다.
 
-- `data3.dat`: 23,725,056 bytes / `8AE1A0A900BD8BE87B59BA32B1FDF1137C77576B112FA8B3E2B4A18026A4A69E`
-- patched `malie.ini`: 2,880 bytes / `6F46E60A92B92FA36DBAE7962D0848C6A8EDA5132818AD1481CE03A1D054AD70`
+## 확인과 제거
+
+위와 같은 PowerShell 창에서 실행합니다.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\verify_ko.ps1 -GameDir $game
+```
+
+원본 영문판으로 복원할 때는 다음 명령을 사용합니다.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\uninstall_ko.ps1 -GameDir $game
+```
+
+이미 1.0.2를 설치했다면 번역 데이터가 같으므로 계속 플레이할 수 있습니다. 1.0.3의 검증·제거 스크립트도 기존 설치 기록을 읽습니다. 한국어 데이터나 설정 파일이 손상되어 일반 제거를 할 수 없을 때는 같은 인자로 `force_restore_ko.ps1`을 실행합니다. 백업 폴더를 따로 지정한 경우 모든 명령에 같은 `-StateRoot`를 전달합니다.

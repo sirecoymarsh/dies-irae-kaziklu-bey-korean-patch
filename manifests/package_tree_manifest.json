@@ -1,18 +1,18 @@
 {
-  "schema": "dies-irae-kaziklu-kr.package-tree.v8",
-  "createdUtc": "2026-08-12T10:43:45.823Z",
+  "schema": "dies-irae-kaziklu-kr.package-tree.v9",
+  "createdUtc": "2026-12-08T05:28:56Z",
   "manifestSelfExcluded": true,
-  "fileCountBeforeManifest": 15,
+  "fileCountBeforeManifest": 16,
   "files": [
     {
       "path": "QA_STATUS.md",
-      "size": 475,
-      "sha256": "F7AD51F207EF2B717A2677A2EB91138E80AA9F682D55E400215284F4C6C90BDF"
+      "size": 776,
+      "sha256": "94D669BAB517200DC3937B1A260EF360BFB332A33E02AEE954A7E7342CA6DE6D"
     },
     {
       "path": "README_KO.md",
-      "size": 1601,
-      "sha256": "2C69181BC9057FC5C9FDB8BE0989E11805844806EC6EF0C4CD3A0496D6A2723F"
+      "size": 2449,
+      "sha256": "E1C78E18157305578836235AEABFBF5189B1FB91092FAE03A7AC6539958054AF"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
@@ -31,18 +31,18 @@
     },
     {
       "path": "force_restore_ko.ps1",
-      "size": 942,
-      "sha256": "229B60F412F1C11B89A14A974EA286E3D434CBAD596662966A5AA9DC91FFC5EC"
+      "size": 866,
+      "sha256": "FD8E3A6DCB333FCB868A91C2800AC527974829214955BFE4ED64ECEB5FE06423"
     },
     {
       "path": "install_ko.ps1",
-      "size": 1086,
-      "sha256": "3826DFEBCDE069B0D85C62AABAA2716701FDC58A367B95BBFEFA21749DC185F5"
+      "size": 1035,
+      "sha256": "372536FA124E6ABA4A514CA875944153DB8819D9021AA82944A58FD0D200DE5D"
     },
     {
       "path": "lib/KazikluSavePath.Core.ps1",
-      "size": 34183,
-      "sha256": "29A78D141074B53F07E8680A4A990F0F075EF738134ECAB51D09E36782F6DB07"
+      "size": 36239,
+      "sha256": "2B52BAAD22BF95BC710D28074D455328E6D42099C6085AB19ED1A6A93D54B9EF"
     },
     {
       "path": "licenses/OFL.txt",
@@ -56,8 +56,8 @@
     },
     {
       "path": "manifests/release_manifest.json",
-      "size": 5650,
-      "sha256": "28D47623DB1DDB70A6DBDCAE60BB637288BF2BEEEE3713FD80523D3A50AFE585"
+      "size": 7162,
+      "sha256": "0E1BCF49605B4CE43D1BF069572D6C1E13A9C1EAD8F90DD32D001605AFB4736F"
     },
     {
       "path": "manifests/runtime_user_approval.json",
@@ -65,19 +65,24 @@
       "sha256": "7ABF379A9785092B0DC9351821D45891DA65B5474030BC7E52C91AD33BBE5833"
     },
     {
+      "path": "manifests/steam_compat_validation.json",
+      "size": 1392,
+      "sha256": "F397A30F8E60568AF3BF8D503B4D03AA5734C9BAD4B94783ABE4A6D01E4943A5"
+    },
+    {
       "path": "manifests/synthetic_test_report.json",
-      "size": 2949,
-      "sha256": "9DEAD689B23C89FDA0052E0261BFE8F7B972CED3A5EE08CB34B374A22AFC9E73"
+      "size": 3217,
+      "sha256": "48481C9C1FBA848A33D4BBAC9CC6BACA193C21E306756A03CCA4628992BAD435"
     },
     {
       "path": "uninstall_ko.ps1",
-      "size": 922,
-      "sha256": "4F39651D69B55DCCD97C6C5BE6B0BE3A316F1171AA5F13F3F965F395425C0486"
+      "size": 832,
+      "sha256": "2A01310545951D8383C7568E9BD60634DAAC6451C33B357EEF62695C6A39970A"
     },
     {
       "path": "verify_ko.ps1",
-      "size": 868,
-      "sha256": "CC808CE05229109997F8700CFE9F9A130FD3B913B6041623BE191732064B6A60"
+      "size": 837,
+      "sha256": "B60494EE80D45C7DB2A18F75FA8477D30F9C2D38848B76BB49DC0DF4D847B7E4"
     }
   ]
 }

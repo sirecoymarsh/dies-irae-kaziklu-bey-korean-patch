@@ -1,6 +1,12 @@
 # 빌드 및 QA 근거
 
-## 권위 릴리스
+## Steam 빌드 3591793 대응
+
+공식 Steam 콘텐츠의 설치 목록은 AppID `1011990`, Depot `1011991`, manifest `6950303369722063182`입니다. 아홉 파일의 SHA-256이 기존 영문판과 일치합니다. Steam용 `steam_api.dll`은 227,616바이트입니다. 두 판본은 각각의 원본 파일 목록·크기·해시를 대조한 뒤 같은 한국어 파일을 설치합니다. [Steam 배포 파일 목록](https://steamdb.info/depot/1011991/apps/)
+
+실제 Steam 설치 파일을 복사해 Windows PowerShell 5.1에서 설치·검증·제거를 시험했습니다. 게임 폴더의 파일 수가 10개에서 11개가 되었다가 제거 후 10개로 돌아왔고 원본 전체의 SHA-256이 일치했습니다. 이전 버전의 설치·백업 기록도 새 검증·제거 스크립트로 확인했습니다. [검증 기록](../manifests/steam_compat_validation.json)
+
+## 기존 1.0.2 릴리스
 
 - 버전: `1.0.2`
 - asset: `Dies_irae_Kaziklu_Bey_KR_1.0.2.zip`

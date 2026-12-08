@@ -2,7 +2,21 @@
 
 *Dies irae ~Interview with Kaziklu Bey~* 영문판용 비공식 한국어 패치입니다.
 
-## 최신 버전
+## 다운로드
+
+[카지클 베이 한국어 패치 1.0.3 ZIP](https://github.com/sirecoymarsh/dies-irae-kaziklu-bey-korean-patch/releases/download/v1.0.3/Dies_irae_Kaziklu_Bey_KR_1.0.3.zip) · [릴리스 안내와 체크섬](https://github.com/sirecoymarsh/dies-irae-kaziklu-bey-korean-patch/releases/tag/v1.0.3)
+
+## Steam 정식판 지원
+
+1.0.3 설치기는 Steam 영문판(AppID `1011990`, 빌드 `3591793`)과 기존 영문판을 자동으로 구분합니다. 한국어 데이터는 1.0.2와 같습니다. 패키지를 게임 폴더 밖에 풀고 PowerShell에서 아래 예시의 게임 경로를 자신의 설치 위치로 바꿔 실행하세요.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\install_ko.ps1 -GameDir 'D:\SteamLibrary\steamapps\common\Dies irae ~Interview with Kaziklu Bey~'
+```
+
+검증·제거 명령과 기존 설치 사용법은 [설치 안내](README_KO.md)에 있습니다.
+
+## 기존 1.0.2 배포본
 
 - 버전: `1.0.2`
 - GitHub Release asset: `Dies_irae_Kaziklu_Bey_KR_1.0.2.zip`
@@ -21,7 +35,7 @@ ZIP과 게임 payload는 GitHub **Release asset으로만** 배포합니다. `dat
 - 저장 폴더 생성 오류를 막기 위한 `malie.ini` TITLE 물결표 교정
 - 원본 `malie.exe`와 `data.dat`은 교체하지 않음
 
-## 설치
+## 기존 1.0.2 패키지 설치
 
 1. [GitHub Releases](https://github.com/sirecoymarsh/dies-irae-kaziklu-bey-korean-patch/releases)에서 `Dies_irae_Kaziklu_Bey_KR_1.0.2.zip`을 내려받습니다.
 2. 게임과 설정 도구를 모두 종료합니다.

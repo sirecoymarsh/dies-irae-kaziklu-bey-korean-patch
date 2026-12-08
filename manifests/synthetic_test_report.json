@@ -1,7 +1,7 @@
 {
     "schema":  "dies-irae-kaziklu-kr.synthetic-savepath-package-tests.v8",
-    "createdUtc":  "2026-08-12T10:19:49.4854111Z",
-    "powershellVersion":  "5.1.26100.8972",
+    "createdUtc":  "2026-12-08T05:22:33.3870816Z",
+    "powershellVersion":  "5.1.26100.9818",
     "gameLaunches":  0,
     "registryWrites":  0,
     "audioOperations":  0,
@@ -10,6 +10,11 @@
                       "name":  "install/verify/uninstall exact lifecycle",
                       "status":  "PASS",
                       "detail":  "patched INI + data3 installed; backup-bound original INI and exact 12-file baseline restored"
+                  },
+                  {
+                      "name":  "Steam ten-file lifecycle and mixed edition refusal",
+                      "status":  "PASS",
+                      "detail":  "exact 10 -\u003e 11 -\u003e 10 and extra legacy file refused"
                   },
                   {
                       "name":  "double install fail-close",
@@ -57,7 +62,7 @@
                       "detail":  "foreign same-name path allowed; exact target and state+CLI hash substitution rejected"
                   }
               ],
-    "passed":  10,
+    "passed":  11,
     "failed":  0,
     "valid":  true
 }
